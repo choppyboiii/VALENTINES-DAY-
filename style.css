@@ -1,0 +1,132 @@
+.letter {
+    background: #ffffff;
+    padding: 40px;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease forwards;
+    position: relative;
+    z-index: 5; /* very important */
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6d9, #ffcce6);
+}
+
+/* Envelope */
+.envelope-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: #ff69b4;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.6s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+    background: #ff1493;
+    top: 0;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transition: transform 0.6s ease;
+}
+
+.letter-preview {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Letter */
+.letter-container {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+
+.letter h1 {
+    color: #ff1493;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #ff69b4;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+.floating-photos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+.floating-photos img {
+    position: fixed;
+    width: 120px;
+    border-radius: 15px;
+    opacity: 0.55; /* slightly more visible */
+    z-index: 1;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    animation: rise 4s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
